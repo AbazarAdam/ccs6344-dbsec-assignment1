@@ -1,0 +1,33 @@
+# .NET / Visual Studio
+bin/
+obj/
+.vs/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+appsettings.*.local.json
+
+# Secrets and environment files
+.env
+.env.*
+
+# SQL Server data and backups
+*.mdf
+*.ldf
+*.ndf
+*.bak
+*.trn
+
+# Logs and generated dependencies
+*.log
+node_modules/
+
+# Windows / macOS
+.DS_Store
+Thumbs.db
+
+# VS Code (retain shared settings and extension recommendations)
+.vscode/*
+!.vscode/settings.json
+!.vscode/extensions.json
