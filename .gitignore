@@ -31,3 +31,6 @@ Thumbs.db
 .vscode/*
 !.vscode/settings.json
 !.vscode/extensions.json
+
+# VS Code Copilot modernize extension runtime files
+.github/modernize/
