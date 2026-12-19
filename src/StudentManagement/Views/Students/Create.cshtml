@@ -1,0 +1,18 @@
+@model StudentManagement.Models.Student
+@{ ViewData["Title"] = "Create Student"; }
+<h1 class="h3">Create Student</h1>
+<div asp-validation-summary="ModelOnly" class="text-danger"></div>
+<form asp-action="Create" method="post" asp-antiforgery="true">
+    <div class="row g-3">
+        <div class="col-md-6"><label asp-for="StudentNumber" class="form-label"></label><input asp-for="StudentNumber" class="form-control" /><span asp-validation-for="StudentNumber" class="text-danger"></span></div>
+        <div class="col-md-6"><label asp-for="FullName" class="form-label"></label><input asp-for="FullName" class="form-control" /><span asp-validation-for="FullName" class="text-danger"></span></div>
+        <div class="col-md-6"><label asp-for="ICPassport" class="form-label"></label><input asp-for="ICPassport" class="form-control" /><span asp-validation-for="ICPassport" class="text-danger"></span></div>
+        <div class="col-md-6"><label asp-for="Email" class="form-label"></label><input asp-for="Email" class="form-control" /><span asp-validation-for="Email" class="text-danger"></span></div>
+        <div class="col-md-6"><label asp-for="Phone" class="form-label"></label><input asp-for="Phone" class="form-control" /><span asp-validation-for="Phone" class="text-danger"></span></div>
+        <div class="col-md-6"><label asp-for="Program" class="form-label"></label><input asp-for="Program" class="form-control" /><span asp-validation-for="Program" class="text-danger"></span></div>
+        <div class="col-md-6"><label asp-for="YearOfStudy" class="form-label"></label><input asp-for="YearOfStudy" class="form-control" /><span asp-validation-for="YearOfStudy" class="text-danger"></span></div>
+        <div class="col-md-6"><label asp-for="Status" class="form-label"></label><input asp-for="Status" class="form-control" /><span asp-validation-for="Status" class="text-danger"></span></div>
+    </div>
+    <div class="mt-3"><button type="submit" class="btn btn-primary">Create</button><a asp-action="Index" class="btn btn-secondary">Back</a></div>
+</form>
+<partial name="_ValidationScriptsPartial" />

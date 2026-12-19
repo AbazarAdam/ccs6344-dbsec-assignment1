@@ -1,0 +1,15 @@
+@model StudentManagement.Models.Student
+@{ ViewData["Title"] = "Delete Student"; }
+<h1 class="h3 text-danger">Delete Student</h1>
+<div class="alert alert-warning">This action may fail if the student has existing enrollments.</div>
+<dl class="row">
+    <dt class="col-sm-3">Student Number</dt><dd class="col-sm-9">@Model.StudentNumber</dd>
+    <dt class="col-sm-3">Full Name</dt><dd class="col-sm-9">@Model.FullName</dd>
+    <dt class="col-sm-3">Email</dt><dd class="col-sm-9">@Model.Email</dd>
+</dl>
+<form asp-action="Delete" asp-route-id="@Model.StudentId" method="post" asp-antiforgery="true">
+    <input asp-for="StudentId" type="hidden" />
+    <button type="submit" class="btn btn-danger">Confirm Delete</button>
+    <a asp-action="Index" class="btn btn-secondary">Cancel</a>
+</form>
+<partial name="_ValidationScriptsPartial" />

@@ -1,0 +1,33 @@
+@model IEnumerable<StudentManagement.Models.Student>
+@{
+    ViewData["Title"] = "Students";
+}
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h1 class="h3">Students</h1>
+    @if (User.IsInRole("Admin") || User.IsInRole("Registrar"))
+    {
+        <a asp-action="Create" class="btn btn-primary">Create New</a>
+    }
+</div>
+<form asp-action="Index" method="get" class="row g-2 mb-3">
+    <div class="col-auto"><input name="search" value="@ViewBag.Search" class="form-control" placeholder="Search students" /></div>
+    <div class="col-auto"><button class="btn btn-outline-secondary" type="submit">Search</button></div>
+</form>
+<div class="table-responsive">
+<table class="table table-striped">
+    <thead><tr><th>Student Number</th><th>Full Name</th><th>IC/Passport</th><th>Email</th><th>Program</th><th>Status</th><th></th></tr></thead>
+    <tbody>
+    @foreach (var item in Model)
+    {
+        <tr><td>@item.StudentNumber</td><td>@item.FullName</td><td>@item.ICPassport</td><td>@item.Email</td><td>@item.Program</td><td>@item.Status</td><td>
+            <a asp-action="Details" asp-route-id="@item.StudentId">Details</a>
+            @if (User.IsInRole("Admin") || User.IsInRole("Registrar"))
+            {
+                <span>|</span><a asp-action="Edit" asp-route-id="@item.StudentId">Edit</a>
+                <span>|</span><a asp-action="Delete" asp-route-id="@item.StudentId">Delete</a>
+            }
+        </td></tr>
+    }
+    </tbody>
+</table>
+</div>

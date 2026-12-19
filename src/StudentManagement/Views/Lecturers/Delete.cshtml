@@ -1,0 +1,7 @@
+@model StudentManagement.Models.Lecturer
+@{ ViewData["Title"] = "Delete Lecturer"; }
+<h1 class="h3 text-danger">Delete Lecturer</h1>
+<div class="alert alert-warning">This action may fail if the lecturer is assigned to courses.</div>
+<dl class="row"><dt class="col-sm-3">Full Name</dt><dd class="col-sm-9">@Model.FullName</dd><dt class="col-sm-3">Email</dt><dd class="col-sm-9">@Model.Email</dd></dl>
+<form asp-action="Delete" asp-route-id="@Model.LecturerId" method="post" asp-antiforgery="true"><input asp-for="LecturerId" type="hidden" /><button type="submit" class="btn btn-danger">Confirm Delete</button><a asp-action="Index" class="btn btn-secondary">Cancel</a></form>
+<partial name="_ValidationScriptsPartial" />

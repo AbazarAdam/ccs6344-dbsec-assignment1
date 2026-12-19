@@ -41,12 +41,13 @@
                             <li class="nav-item">
                                 <a class="nav-link text-dark" asp-controller="Home" asp-action="Index">Dashboard</a>
                             </li>
-                            @*
-                            <li class="nav-item"><a class="nav-link" href="#">Students</a></li>
-                            <li class="nav-item"><a class="nav-link" href="#">Lecturers</a></li>
-                            <li class="nav-item"><a class="nav-link" href="#">Courses</a></li>
-                            <li class="nav-item"><a class="nav-link" href="#">Enrollments</a></li>
-                            *@
+                            @if (User.IsInRole("Admin") || User.IsInRole("Registrar"))
+                            {
+                                <li class="nav-item"><a class="nav-link text-dark" asp-controller="Students" asp-action="Index">Students</a></li>
+                                <li class="nav-item"><a class="nav-link text-dark" asp-controller="Lecturers" asp-action="Index">Lecturers</a></li>
+                            }
+                            <li class="nav-item"><a class="nav-link text-dark" asp-controller="Courses" asp-action="Index">Courses</a></li>
+                            <li class="nav-item"><a class="nav-link text-dark" asp-controller="Enrollments" asp-action="Index">Enrollments</a></li>
                         }
                     </ul>
                     @if (User.Identity?.IsAuthenticated == true)
@@ -66,6 +67,14 @@
     </header>
     <div class="container">
         <main role="main" class="pb-3">
+            @if (TempData["Success"] is string successMessage)
+            {
+                <div class="alert alert-success" role="alert">@successMessage</div>
+            }
+            @if (TempData["Error"] is string errorMessage)
+            {
+                <div class="alert alert-danger" role="alert">@errorMessage</div>
+            }
             @RenderBody()
         </main>
     </div>

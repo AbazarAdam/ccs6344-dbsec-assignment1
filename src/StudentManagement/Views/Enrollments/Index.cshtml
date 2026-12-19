@@ -1,0 +1,12 @@
+@model IEnumerable<StudentManagement.Models.Enrollment>
+@{ ViewData["Title"] = "Enrollments"; }
+<div class="d-flex justify-content-between align-items-center mb-3"><h1 class="h3">Enrollments</h1>@if (User.IsInRole("Admin") || User.IsInRole("Registrar")) { <a asp-action="Create" class="btn btn-primary">Create New</a> }</div>
+<table class="table table-striped"><thead><tr><th>Student</th><th>Course</th><th>Semester</th><th>Grade</th><th>Status</th><th></th></tr></thead><tbody>
+@foreach (var item in Model)
+{
+    <tr><td>@item.Student?.FullName</td><td>@item.Course?.CourseCode</td><td>@item.Semester</td><td>@item.Grade</td><td>@item.Status</td><td>
+        <a asp-action="Details" asp-route-id="@item.EnrollmentId">Details</a>
+        @if (User.IsInRole("Admin") || User.IsInRole("Registrar")) { <span>|</span><a asp-action="Edit" asp-route-id="@item.EnrollmentId">Edit</a><span>|</span><a asp-action="Delete" asp-route-id="@item.EnrollmentId">Delete</a> }
+    </td></tr>
+}
+</tbody></table>

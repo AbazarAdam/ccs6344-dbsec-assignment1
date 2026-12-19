@@ -35,3 +35,15 @@ See `../../docs/design/schema-spec.md` for the canonical schema contract.
 5. Logout and enter a wrong password to verify an invalid-login message.
 6. While logged out, open `/Home/Index` and verify redirect to `/Account/Login?ReturnUrl=/Home/Index`.
 7. Try five failed logins for `admin` and verify that the account is locked for 15 minutes.
+
+## Phase 2B manual test
+
+1. Login as `registrar` / `Registrar@12345`.
+2. Go to `/Students`, click Create New, add student number `TEST-2026-001`, and verify it appears in the list.
+3. Click Edit on that student, change Program, save, and verify the change.
+4. Click Delete, confirm, and verify the student is removed.
+5. Go to `/Students`, add another student with number `TEST-2026-002`, and verify it appears.
+6. Login as `lecturer1` / `Lecturer@12345`, then visit `/Students` and expect AccessDenied.
+7. As lecturer1, visit `/Courses` and verify only courses assigned to lecturer1 are shown.
+8. As lecturer1, visit `/Enrollments` and verify only enrollments for lecturer1's courses are shown.
+9. Login as registrar and try to delete a student who has enrollments; verify the friendly existing-enrollment error.

@@ -27,14 +27,16 @@
         <div class="col-md-6"><div class="card"><div class="card-body"><h5>Course Enrollments</h5><p class="display-6">@ViewBag.EnrollmentCount</p></div></div></div>
     }
 
-    <div class="col-md-6">
-        <div class="card border-secondary"><div class="card-body text-muted">
-            <h5>Student Management — coming in Phase 2B</h5>
-        </div></div>
-    </div>
-    <div class="col-md-6">
-        <div class="card border-secondary"><div class="card-body text-muted">
-            <h5>Course Management — coming in Phase 2B</h5>
-        </div></div>
-    </div>
+    @if (role == "Admin" || role == "Registrar")
+    {
+        <div class="col-md-3"><a asp-controller="Students" asp-action="Index" class="card text-decoration-none h-100"><div class="card-body"><h5>Students</h5><p class="mb-0 text-muted">Manage student records</p></div></a></div>
+        <div class="col-md-3"><a asp-controller="Lecturers" asp-action="Index" class="card text-decoration-none h-100"><div class="card-body"><h5>Lecturers</h5><p class="mb-0 text-muted">Manage lecturers</p></div></a></div>
+        <div class="col-md-3"><a asp-controller="Courses" asp-action="Index" class="card text-decoration-none h-100"><div class="card-body"><h5>Courses</h5><p class="mb-0 text-muted">Manage courses</p></div></a></div>
+        <div class="col-md-3"><a asp-controller="Enrollments" asp-action="Index" class="card text-decoration-none h-100"><div class="card-body"><h5>Enrollments</h5><p class="mb-0 text-muted">Manage enrollments</p></div></a></div>
+    }
+    else if (role == "Lecturer")
+    {
+        <div class="col-md-6"><a asp-controller="Courses" asp-action="Index" class="card text-decoration-none h-100"><div class="card-body"><h5>Courses</h5><p class="mb-0 text-muted">View assigned courses</p></div></a></div>
+        <div class="col-md-6"><a asp-controller="Enrollments" asp-action="Index" class="card text-decoration-none h-100"><div class="card-body"><h5>Enrollments</h5><p class="mb-0 text-muted">View course enrollments</p></div></a></div>
+    }
 </div>

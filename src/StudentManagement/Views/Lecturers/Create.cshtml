@@ -1,0 +1,12 @@
+@model StudentManagement.Models.Lecturer
+@{ ViewData["Title"] = "Create Lecturer"; }
+<h1 class="h3">Create Lecturer</h1>
+<div asp-validation-summary="ModelOnly" class="text-danger"></div>
+<form asp-action="Create" method="post" asp-antiforgery="true">
+    <div class="mb-3"><label asp-for="FullName" class="form-label"></label><input asp-for="FullName" class="form-control" /><span asp-validation-for="FullName" class="text-danger"></span></div>
+    <div class="mb-3"><label asp-for="Email" class="form-label"></label><input asp-for="Email" class="form-control" /><span asp-validation-for="Email" class="text-danger"></span></div>
+    <div class="mb-3"><label asp-for="Department" class="form-label"></label><input asp-for="Department" class="form-control" /><span asp-validation-for="Department" class="text-danger"></span></div>
+    <div class="mb-3"><label asp-for="UserId" class="form-label">Lecturer login account</label><select asp-for="UserId" asp-items="ViewBag.LecturerUsers" class="form-select"><option value="">-- Optional --</option></select><span asp-validation-for="UserId" class="text-danger"></span></div>
+    <button type="submit" class="btn btn-primary">Create</button><a asp-action="Index" class="btn btn-secondary">Back</a>
+</form>
+<partial name="_ValidationScriptsPartial" />

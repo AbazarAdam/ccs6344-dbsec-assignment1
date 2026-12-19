@@ -1,0 +1,14 @@
+@model StudentManagement.Models.Course
+@{ ViewData["Title"] = "Course Details"; }
+<h1 class="h3">Course Details</h1>
+<dl class="row">
+    <dt class="col-sm-3">Course Code</dt><dd class="col-sm-9">@Model.CourseCode</dd>
+    <dt class="col-sm-3">Course Name</dt><dd class="col-sm-9">@Model.CourseName</dd>
+    <dt class="col-sm-3">Credits</dt><dd class="col-sm-9">@Model.Credits</dd>
+    <dt class="col-sm-3">Lecturer</dt><dd class="col-sm-9">@Model.Lecturer?.FullName</dd>
+</dl>
+<h2 class="h5">Enrollments</h2>
+<ul>@foreach (var enrollment in Model.Enrollments) { <li>@enrollment.Student?.FullName — @enrollment.Status</li> }</ul>
+<a asp-action="Index" class="btn btn-secondary">Back to list</a>
+@if (User.IsInRole("Admin") || User.IsInRole("Registrar")) { <a asp-action="Edit" asp-route-id="@Model.CourseId" class="btn btn-primary">Edit</a> }
+<partial name="_ValidationScriptsPartial" />

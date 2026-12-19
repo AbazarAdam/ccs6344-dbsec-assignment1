@@ -1,0 +1,6 @@
+@model StudentManagement.Models.Enrollment
+@{ ViewData["Title"] = "Delete Enrollment"; }
+<h1 class="h3 text-danger">Delete Enrollment</h1>
+<dl class="row"><dt class="col-sm-3">Student</dt><dd class="col-sm-9">@Model.Student?.FullName</dd><dt class="col-sm-3">Course</dt><dd class="col-sm-9">@Model.Course?.CourseCode</dd><dt class="col-sm-3">Semester</dt><dd class="col-sm-9">@Model.Semester</dd></dl>
+<form asp-action="Delete" asp-route-id="@Model.EnrollmentId" method="post" asp-antiforgery="true"><input asp-for="EnrollmentId" type="hidden" /><button type="submit" class="btn btn-danger">Confirm Delete</button><a asp-action="Index" class="btn btn-secondary">Cancel</a></form>
+<partial name="_ValidationScriptsPartial" />

@@ -1,0 +1,7 @@
+@model StudentManagement.Models.Course
+@{ ViewData["Title"] = "Delete Course"; }
+<h1 class="h3 text-danger">Delete Course</h1>
+<div class="alert alert-warning">This action may fail if the course has existing enrollments.</div>
+<dl class="row"><dt class="col-sm-3">Course Code</dt><dd class="col-sm-9">@Model.CourseCode</dd><dt class="col-sm-3">Course Name</dt><dd class="col-sm-9">@Model.CourseName</dd></dl>
+<form asp-action="Delete" asp-route-id="@Model.CourseId" method="post" asp-antiforgery="true"><input asp-for="CourseId" type="hidden" /><button type="submit" class="btn btn-danger">Confirm Delete</button><a asp-action="Index" class="btn btn-secondary">Cancel</a></form>
+<partial name="_ValidationScriptsPartial" />

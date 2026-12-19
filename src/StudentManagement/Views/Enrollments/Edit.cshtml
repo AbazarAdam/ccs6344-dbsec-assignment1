@@ -1,0 +1,18 @@
+@model StudentManagement.Models.Enrollment
+@{ ViewData["Title"] = "Edit Enrollment"; }
+<h1 class="h3">Edit Enrollment</h1>
+<div asp-validation-summary="ModelOnly" class="text-danger"></div>
+<form asp-action="Edit" asp-route-id="@Model.EnrollmentId" method="post" asp-antiforgery="true">
+    <input asp-for="EnrollmentId" type="hidden" />
+    <input asp-for="StudentId" type="hidden" />
+    <input asp-for="CourseId" type="hidden" />
+    <dl class="row">
+        <dt class="col-sm-3">Student</dt><dd class="col-sm-9">@Model.Student?.FullName</dd>
+        <dt class="col-sm-3">Course</dt><dd class="col-sm-9">@Model.Course?.CourseCode</dd>
+    </dl>
+    <div class="mb-3"><label asp-for="Semester" class="form-label"></label><input asp-for="Semester" class="form-control" /><span asp-validation-for="Semester" class="text-danger"></span></div>
+    <div class="mb-3"><label asp-for="Grade" class="form-label"></label><input asp-for="Grade" class="form-control" /><span asp-validation-for="Grade" class="text-danger"></span></div>
+    <div class="mb-3"><label asp-for="Status" class="form-label"></label><input asp-for="Status" class="form-control" /><span asp-validation-for="Status" class="text-danger"></span></div>
+    <button type="submit" class="btn btn-primary">Save</button><a asp-action="Index" class="btn btn-secondary">Back</a>
+</form>
+<partial name="_ValidationScriptsPartial" />

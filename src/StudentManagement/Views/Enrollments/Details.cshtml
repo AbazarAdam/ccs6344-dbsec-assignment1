@@ -1,0 +1,14 @@
+@model StudentManagement.Models.Enrollment
+@{ ViewData["Title"] = "Enrollment Details"; }
+<h1 class="h3">Enrollment Details</h1>
+<dl class="row">
+    <dt class="col-sm-3">Student</dt><dd class="col-sm-9">@Model.Student?.FullName</dd>
+    <dt class="col-sm-3">Course</dt><dd class="col-sm-9">@Model.Course?.CourseCode</dd>
+    <dt class="col-sm-3">Semester</dt><dd class="col-sm-9">@Model.Semester</dd>
+    <dt class="col-sm-3">Grade</dt><dd class="col-sm-9">@Model.Grade</dd>
+    <dt class="col-sm-3">Status</dt><dd class="col-sm-9">@Model.Status</dd>
+    <dt class="col-sm-3">Enrolled At</dt><dd class="col-sm-9">@Model.EnrolledAt</dd>
+</dl>
+<a asp-action="Index" class="btn btn-secondary">Back to list</a>
+@if (User.IsInRole("Admin") || User.IsInRole("Registrar")) { <a asp-action="Edit" asp-route-id="@Model.EnrollmentId" class="btn btn-primary">Edit</a> }
+<partial name="_ValidationScriptsPartial" />

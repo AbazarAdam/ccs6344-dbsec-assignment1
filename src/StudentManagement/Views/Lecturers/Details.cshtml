@@ -1,0 +1,12 @@
+@model StudentManagement.Models.Lecturer
+@{ ViewData["Title"] = "Lecturer Details"; }
+<h1 class="h3">Lecturer Details</h1>
+<dl class="row">
+    <dt class="col-sm-3">Full Name</dt><dd class="col-sm-9">@Model.FullName</dd>
+    <dt class="col-sm-3">Email</dt><dd class="col-sm-9">@Model.Email</dd>
+    <dt class="col-sm-3">Department</dt><dd class="col-sm-9">@Model.Department</dd>
+    <dt class="col-sm-3">Linked User</dt><dd class="col-sm-9">@Model.User?.UserName</dd>
+</dl>
+<a asp-action="Index" class="btn btn-secondary">Back to list</a>
+<a asp-action="Edit" asp-route-id="@Model.LecturerId" class="btn btn-primary">Edit</a>
+<partial name="_ValidationScriptsPartial" />
