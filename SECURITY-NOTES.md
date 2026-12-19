@@ -18,3 +18,11 @@
 - Foreign-key integrity uses restrict behavior to prevent orphan deletions (tested).
 - Unique constraints for `StudentNumber`, `CourseCode`, and the `(StudentId, CourseId, Semester)` composite key.
 - The `AuditLogs` table structure is ready; population is Phase 2C.
+
+## Audit logging (Phase 2C)
+
+- Every state-changing operation (create/update/delete) is logged with user, IP, timestamp, table, and record ID.
+- Login success, failure, lockout, logout, and AccessDenied events are logged.
+- DeleteBlocked events are logged when foreign-key integrity prevents deletion.
+- Audit logs are viewable only by the Admin role through `/AuditLogs`.
+- Passwords, full IC numbers, and sensitive PII are never written to audit log Details.

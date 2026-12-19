@@ -5,6 +5,7 @@ using Microsoft.AspNetCore.Mvc.Rendering;
 using Microsoft.EntityFrameworkCore;
 using StudentManagement.Data;
 using StudentManagement.Models;
+using StudentManagement.Services;
 
 namespace StudentManagement.Controllers;
 
@@ -13,11 +14,13 @@ public class CoursesController : Controller
 {
     private readonly ApplicationDbContext _context;
     private readonly UserManager<ApplicationUser> _userManager;
+    private readonly IAuditLogService _auditLog;
 
-    public CoursesController(ApplicationDbContext context, UserManager<ApplicationUser> userManager)
+    public CoursesController(ApplicationDbContext context, UserManager<ApplicationUser> userManager, IAuditLogService auditLog)
     {
         _context = context;
         _userManager = userManager;
+        _auditLog = auditLog;
     }
 
     public async Task<IActionResult> Index(string? search)
@@ -96,6 +99,7 @@ public class CoursesController : Controller
 
         _context.Courses.Add(course);
         await _context.SaveChangesAsync();
+        await _auditLog.LogAsync("Create", "Courses", course.CourseId.ToString(), null);
         TempData["Success"] = "Course created successfully.";
         return RedirectToAction(nameof(Index));
     }
@@ -150,6 +154,7 @@ public class CoursesController : Controller
         existing.Credits = course.Credits;
         existing.LecturerId = course.LecturerId;
         await _context.SaveChangesAsync();
+        await _auditLog.LogAsync("Update", "Courses", id.ToString(), null);
         TempData["Success"] = "Course updated successfully.";
         return RedirectToAction(nameof(Index));
     }
@@ -177,10 +182,12 @@ public class CoursesController : Controller
         {
             _context.Courses.Remove(course);
             await _context.SaveChangesAsync();
+            await _auditLog.LogAsync("Delete", "Courses", id.ToString(), null);
             TempData["Success"] = "Course deleted successfully.";
         }
         catch (DbUpdateException)
         {
+            await _auditLog.LogAsync("DeleteBlocked", "Courses", id.ToString(), "FK constraint prevented deletion");
             TempData["Error"] = "Cannot delete course with existing enrollments.";
         }
 

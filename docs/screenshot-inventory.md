@@ -21,3 +21,22 @@
 | [17_https_padlock.png](../screenshots/task2/17_https_padlock.png) | The application loads over HTTPS with a trusted development certificate. |
 | [18_antiforgery_token.png](../screenshots/task2/18_antiforgery_token.png) | POST forms include ASP.NET Core anti-forgery protection. |
 | [19_delete_blocked_fk.png](../screenshots/task2/19_delete_blocked_fk.png) | Deleting a student with enrollments is blocked with a friendly FK explanation. |
+
+## Task 5 - Security measures implementation (pending capture)
+
+| File | What it proves |
+| --- | --- |
+| `screenshots/task5/01_sql_injection_search.png` | Search with `' OR '1'='1` returns empty rather than bypassing filters. |
+| `screenshots/task5/02_parameterized_query_console.png` | EF Core logging shows a parameterized `@__search_0` query. |
+| `screenshots/task5/03_lockout_warning.png` | Five wrong passwords show the 15-minute account-lockout warning. |
+| `screenshots/task5/04_lockout_db_state.png` | The Identity row shows a future LockoutEnd and AccessFailedCount of 5. |
+| `screenshots/task5/05_antiforgery_missing_token_400.png` | A POST missing the anti-forgery token returns HTTP 400. |
+| `screenshots/task5/06_access_denied_lecturer.png` | A lecturer visiting `/Students` receives AccessDenied. |
+| `screenshots/task5/07_audit_logs_index.png` | The Admin Audit Logs page shows audit entries. |
+| `screenshots/task5/08_audit_logs_filtered_login.png` | Filtering Action=Login shows only Login entries. |
+| `screenshots/task5/09_audit_log_details.png` | The AuditLog Details page shows the complete entry. |
+| `screenshots/task5/10_audit_after_create_student.png` | Creating a Student creates a Create/Students audit entry. |
+| `screenshots/task5/11_audit_after_access_denied.png` | A blocked authorization attempt creates an AccessDenied entry. |
+| `screenshots/task5/12_audit_after_delete_blocked.png` | A blocked FK deletion creates a DeleteBlocked/Students entry. |
+| `screenshots/task5/13_https_padlock.png` | A browser shows HTTPS and the trusted padlock. |
+| `screenshots/task5/14_cookie_httponly_devtools.png` | Browser cookies show the Identity cookie with HttpOnly and Secure flags. |

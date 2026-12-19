@@ -5,6 +5,7 @@ using Microsoft.AspNetCore.Mvc.Rendering;
 using Microsoft.EntityFrameworkCore;
 using StudentManagement.Data;
 using StudentManagement.Models;
+using StudentManagement.Services;
 
 namespace StudentManagement.Controllers;
 
@@ -13,11 +14,13 @@ public class LecturersController : Controller
 {
     private readonly ApplicationDbContext _context;
     private readonly UserManager<ApplicationUser> _userManager;
+    private readonly IAuditLogService _auditLog;
 
-    public LecturersController(ApplicationDbContext context, UserManager<ApplicationUser> userManager)
+    public LecturersController(ApplicationDbContext context, UserManager<ApplicationUser> userManager, IAuditLogService auditLog)
     {
         _context = context;
         _userManager = userManager;
+        _auditLog = auditLog;
     }
 
     public async Task<IActionResult> Index(string? search)
@@ -70,6 +73,7 @@ public class LecturersController : Controller
 
         _context.Lecturers.Add(lecturer);
         await _context.SaveChangesAsync();
+        await _auditLog.LogAsync("Create", "Lecturers", lecturer.LecturerId.ToString(), null);
         TempData["Success"] = "Lecturer created successfully.";
         return RedirectToAction(nameof(Index));
     }
@@ -123,6 +127,7 @@ public class LecturersController : Controller
         existing.Department = lecturer.Department;
         existing.UserId = lecturer.UserId;
         await _context.SaveChangesAsync();
+        await _auditLog.LogAsync("Update", "Lecturers", id.ToString(), null);
         TempData["Success"] = "Lecturer updated successfully.";
         return RedirectToAction(nameof(Index));
     }
@@ -148,10 +153,12 @@ public class LecturersController : Controller
         {
             _context.Lecturers.Remove(lecturer);
             await _context.SaveChangesAsync();
+            await _auditLog.LogAsync("Delete", "Lecturers", id.ToString(), null);
             TempData["Success"] = "Lecturer deleted successfully.";
         }
         catch (DbUpdateException)
         {
+            await _auditLog.LogAsync("DeleteBlocked", "Lecturers", id.ToString(), "FK constraint prevented deletion");
             TempData["Error"] = "Cannot delete lecturer assigned to courses.";
         }
 

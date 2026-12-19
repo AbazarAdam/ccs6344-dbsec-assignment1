@@ -1,0 +1,130 @@
+@model IEnumerable<StudentManagement.Models.AuditLog>
+@{
+    ViewData["Title"] = "Audit Logs";
+    var currentPage = (int)ViewBag.Page;
+    var totalPages = (int)ViewBag.TotalPages;
+    var actionFilter = (string?)ViewBag.Action;
+    var tableFilter = (string?)ViewBag.TableName;
+    var userFilter = (string?)ViewBag.UserId;
+    var fromFilter = (string?)ViewBag.From;
+    var toFilter = (string?)ViewBag.To;
+}
+<h1 class="h3">Audit Logs</h1>
+<p>Total: @ViewBag.Total entries</p>
+
+<form action="@Url.Action("Index")" method="get" class="row g-2 mb-3">
+    <div class="col-md-2">
+        <label class="form-label">Action</label>
+        <select name="action" class="form-select">
+            <option value="">All</option>
+            @foreach (var value in (IEnumerable<string>)ViewBag.Actions)
+            {
+                <option value="@value" selected="@(actionFilter == value)">@value</option>
+            }
+        </select>
+    </div>
+    <div class="col-md-2">
+        <label class="form-label">Table Name</label>
+        <select name="tableName" class="form-select">
+            <option value="">All</option>
+            @foreach (var value in (IEnumerable<string>)ViewBag.TableNames)
+            {
+                <option value="@value" selected="@(tableFilter == value)">@value</option>
+            }
+        </select>
+    </div>
+    <div class="col-md-2">
+        <label class="form-label">User ID</label>
+        <input name="userId" value="@userFilter" class="form-control" placeholder="username contains" />
+    </div>
+    <div class="col-md-2">
+        <label class="form-label">From</label>
+        <input name="from" type="date" value="@fromFilter" class="form-control" />
+    </div>
+    <div class="col-md-2">
+        <label class="form-label">To</label>
+        <input name="to" type="date" value="@toFilter" class="form-control" />
+    </div>
+    <div class="col-md-2 d-flex align-items-end gap-2">
+        <button type="submit" class="btn btn-primary">Apply</button>
+        <a asp-action="Index" class="btn btn-secondary">Clear</a>
+    </div>
+</form>
+
+@if (!Model.Any())
+{
+    <div class="alert alert-info">No audit logs match your filter.</div>
+}
+else
+{
+    <div class="table-responsive">
+        <table class="table table-striped">
+            <thead>
+                <tr>
+                    <th>Timestamp (UTC)</th>
+                    <th>User</th>
+                    <th>Action</th>
+                    <th>Table Name</th>
+                    <th>Record ID</th>
+                    <th>IP Address</th>
+                    <th>Details</th>
+                    <th></th>
+                </tr>
+            </thead>
+            <tbody>
+            @foreach (var log in Model)
+            {
+                var badgeClass = log.Action switch
+                {
+                    "Login" => "bg-success",
+                    "LoginFailed" => "bg-danger",
+                    "LoginLocked" => "bg-warning text-dark",
+                    "Logout" => "bg-secondary",
+                    "Create" => "bg-primary",
+                    "Update" => "bg-info text-dark",
+                    "Delete" => "bg-danger",
+                    "DeleteBlocked" => "bg-warning text-dark",
+                    "AccessDenied" => "bg-dark",
+                    _ => "bg-secondary"
+                };
+                <tr>
+                    <td>@log.Timestamp.ToString("yyyy-MM-dd HH:mm:ss UTC")</td>
+                    <td>@(log.User?.UserName ?? log.UserId ?? "(system)")</td>
+                    <td><span class="badge @badgeClass">@log.Action</span></td>
+                    <td>@log.TableName</td>
+                    <td>@log.RecordId</td>
+                    <td>@log.IPAddress</td>
+                    <td>@(string.IsNullOrEmpty(log.Details) ? "" : (log.Details.Length > 60 ? log.Details[..60] + "..." : log.Details))</td>
+                    <td><a asp-action="Details" asp-route-id="@log.LogId">Details</a></td>
+                </tr>
+            }
+            </tbody>
+        </table>
+    </div>
+}
+
+<nav aria-label="Audit log pagination">
+    <ul class="pagination">
+        <li class="page-item @(currentPage <= 1 ? "disabled" : "")">
+            <a class="page-link"
+               asp-action="Index"
+               asp-route-action="@actionFilter"
+               asp-route-tableName="@tableFilter"
+               asp-route-userId="@userFilter"
+               asp-route-from="@fromFilter"
+               asp-route-to="@toFilter"
+               asp-route-page="@(currentPage - 1)">Previous</a>
+        </li>
+        <li class="page-item disabled"><span class="page-link">Page @currentPage of @totalPages</span></li>
+        <li class="page-item @(currentPage >= totalPages ? "disabled" : "")">
+            <a class="page-link"
+               asp-action="Index"
+               asp-route-action="@actionFilter"
+               asp-route-tableName="@tableFilter"
+               asp-route-userId="@userFilter"
+               asp-route-from="@fromFilter"
+               asp-route-to="@toFilter"
+               asp-route-page="@(currentPage + 1)">Next</a>
+        </li>
+    </ul>
+</nav>

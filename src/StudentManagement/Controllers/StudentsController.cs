@@ -4,6 +4,7 @@ using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using StudentManagement.Data;
 using StudentManagement.Models;
+using StudentManagement.Services;
 
 namespace StudentManagement.Controllers;
 
@@ -12,11 +13,13 @@ public class StudentsController : Controller
 {
     private readonly ApplicationDbContext _context;
     private readonly UserManager<ApplicationUser> _userManager;
+    private readonly IAuditLogService _auditLog;
 
-    public StudentsController(ApplicationDbContext context, UserManager<ApplicationUser> userManager)
+    public StudentsController(ApplicationDbContext context, UserManager<ApplicationUser> userManager, IAuditLogService auditLog)
     {
         _context = context;
         _userManager = userManager;
+        _auditLog = auditLog;
     }
 
     public async Task<IActionResult> Index(string? search)
@@ -66,6 +69,7 @@ public class StudentsController : Controller
         student.CreatedByUserId = _userManager.GetUserId(User);
         _context.Students.Add(student);
         await _context.SaveChangesAsync();
+        await _auditLog.LogAsync("Create", "Students", student.StudentId.ToString(), null);
         TempData["Success"] = "Student created successfully.";
         return RedirectToAction(nameof(Index));
     }
@@ -115,6 +119,7 @@ public class StudentsController : Controller
         existing.Status = student.Status;
 
         await _context.SaveChangesAsync();
+        await _auditLog.LogAsync("Update", "Students", id.ToString(), null);
         TempData["Success"] = "Student updated successfully.";
         return RedirectToAction(nameof(Index));
     }
@@ -139,10 +144,12 @@ public class StudentsController : Controller
         {
             _context.Students.Remove(student);
             await _context.SaveChangesAsync();
+            await _auditLog.LogAsync("Delete", "Students", id.ToString(), null);
             TempData["Success"] = "Student deleted successfully.";
         }
         catch (DbUpdateException)
         {
+            await _auditLog.LogAsync("DeleteBlocked", "Students", id.ToString(), "FK constraint prevented deletion");
             TempData["Error"] = "Cannot delete student with existing enrollments. Delete enrollments first.";
         }
 

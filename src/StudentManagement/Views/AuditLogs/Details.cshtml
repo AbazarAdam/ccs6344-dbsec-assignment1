@@ -1,0 +1,13 @@
+@model StudentManagement.Models.AuditLog
+@{ ViewData["Title"] = "Audit Log Details"; }
+<h1 class="h3">Audit Log Details</h1>
+<dl class="row">
+    <dt class="col-sm-3">Timestamp (UTC)</dt><dd class="col-sm-9">@Model.Timestamp.ToString("yyyy-MM-dd HH:mm:ss UTC")</dd>
+    <dt class="col-sm-3">User</dt><dd class="col-sm-9">@(Model.User?.UserName ?? Model.UserId ?? "(system)")</dd>
+    <dt class="col-sm-3">Action</dt><dd class="col-sm-9">@Model.Action</dd>
+    <dt class="col-sm-3">Table Name</dt><dd class="col-sm-9">@Model.TableName</dd>
+    <dt class="col-sm-3">Record ID</dt><dd class="col-sm-9">@Model.RecordId</dd>
+    <dt class="col-sm-3">IP Address</dt><dd class="col-sm-9">@Model.IPAddress</dd>
+    <dt class="col-sm-3">Details</dt><dd class="col-sm-9">@Model.Details</dd>
+</dl>
+<a asp-action="Index" class="btn btn-secondary">Back to list</a>

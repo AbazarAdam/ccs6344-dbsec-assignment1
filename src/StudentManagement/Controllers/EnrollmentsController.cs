@@ -5,6 +5,7 @@ using Microsoft.AspNetCore.Mvc.Rendering;
 using Microsoft.EntityFrameworkCore;
 using StudentManagement.Data;
 using StudentManagement.Models;
+using StudentManagement.Services;
 
 namespace StudentManagement.Controllers;
 
@@ -13,11 +14,13 @@ public class EnrollmentsController : Controller
 {
     private readonly ApplicationDbContext _context;
     private readonly UserManager<ApplicationUser> _userManager;
+    private readonly IAuditLogService _auditLog;
 
-    public EnrollmentsController(ApplicationDbContext context, UserManager<ApplicationUser> userManager)
+    public EnrollmentsController(ApplicationDbContext context, UserManager<ApplicationUser> userManager, IAuditLogService auditLog)
     {
         _context = context;
         _userManager = userManager;
+        _auditLog = auditLog;
     }
 
     public async Task<IActionResult> Index()
@@ -107,6 +110,7 @@ public class EnrollmentsController : Controller
 
         _context.Enrollments.Add(enrollment);
         await _context.SaveChangesAsync();
+        await _auditLog.LogAsync("Create", "Enrollments", enrollment.EnrollmentId.ToString(), null);
         TempData["Success"] = "Enrollment created successfully.";
         return RedirectToAction(nameof(Index));
     }
@@ -187,6 +191,7 @@ public class EnrollmentsController : Controller
         existing.Grade = enrollment.Grade;
         existing.Status = string.IsNullOrWhiteSpace(enrollment.Status) ? "Enrolled" : enrollment.Status;
         await _context.SaveChangesAsync();
+        await _auditLog.LogAsync("Update", "Enrollments", id.ToString(), null);
         TempData["Success"] = "Enrollment updated successfully.";
         return RedirectToAction(nameof(Index));
     }
@@ -213,6 +218,7 @@ public class EnrollmentsController : Controller
 
         _context.Enrollments.Remove(enrollment);
         await _context.SaveChangesAsync();
+        await _auditLog.LogAsync("Delete", "Enrollments", id.ToString(), null);
         TempData["Success"] = "Enrollment deleted successfully.";
         return RedirectToAction(nameof(Index));
     }
