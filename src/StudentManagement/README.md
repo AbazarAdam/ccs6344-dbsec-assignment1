@@ -1,10 +1,9 @@
-# StudentManagement
+# PROJECT README - for the full overview see ../../README.md
 
 ## Prerequisites
-
-- .NET 8 SDK or newer LTS
-- SQL Server LocalDB
-- `dotnet-ef` 8.0 or compatible
+ - .NET 8 SDK
+ - SQL Server Express LocalDB
+ - `dotnet-ef` global tool
 
 ## Local run
 
