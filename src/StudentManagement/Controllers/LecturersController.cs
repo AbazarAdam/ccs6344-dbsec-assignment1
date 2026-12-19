@@ -158,6 +158,7 @@ public class LecturersController : Controller
         }
         catch (DbUpdateException)
         {
+            _context.Entry(lecturer).State = EntityState.Detached;
             await _auditLog.LogAsync("DeleteBlocked", "Lecturers", id.ToString(), "FK constraint prevented deletion");
             TempData["Error"] = "Cannot delete lecturer assigned to courses.";
         }

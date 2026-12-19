@@ -187,6 +187,7 @@ public class CoursesController : Controller
         }
         catch (DbUpdateException)
         {
+            _context.Entry(course).State = EntityState.Detached;
             await _auditLog.LogAsync("DeleteBlocked", "Courses", id.ToString(), "FK constraint prevented deletion");
             TempData["Error"] = "Cannot delete course with existing enrollments.";
         }

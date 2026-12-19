@@ -7,16 +7,16 @@ namespace StudentManagement.Services;
 
 public class AuditLogService : IAuditLogService
 {
-    private readonly ApplicationDbContext _context;
+    private readonly IServiceScopeFactory _scopeFactory;
     private readonly IHttpContextAccessor _httpContextAccessor;
     private readonly ILogger<AuditLogService> _logger;
 
     public AuditLogService(
-        ApplicationDbContext context,
+        IServiceScopeFactory scopeFactory,
         IHttpContextAccessor httpContextAccessor,
         ILogger<AuditLogService> logger)
     {
-        _context = context;
+        _scopeFactory = scopeFactory;
         _httpContextAccessor = httpContextAccessor;
         _logger = logger;
     }
@@ -25,6 +25,8 @@ public class AuditLogService : IAuditLogService
     {
         try
         {
+            using var scope = _scopeFactory.CreateScope();
+            var db = scope.ServiceProvider.GetRequiredService<ApplicationDbContext>();
             var httpContext = _httpContextAccessor.HttpContext;
             var userId = httpContext?.User?.FindFirstValue(ClaimTypes.NameIdentifier);
             var remoteIp = httpContext?.Connection?.RemoteIpAddress?.ToString() ?? string.Empty;
@@ -44,8 +46,8 @@ public class AuditLogService : IAuditLogService
                 Details = string.IsNullOrWhiteSpace(details) ? null : Truncate(details, 500)
             };
 
-            await _context.AuditLogs.AddAsync(auditLog);
-            await _context.SaveChangesAsync();
+            db.AuditLogs.Add(auditLog);
+            await db.SaveChangesAsync();
         }
         catch (Exception exception)
         {

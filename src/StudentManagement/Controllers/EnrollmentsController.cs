@@ -216,10 +216,19 @@ public class EnrollmentsController : Controller
             return NotFound();
         }
 
-        _context.Enrollments.Remove(enrollment);
-        await _context.SaveChangesAsync();
-        await _auditLog.LogAsync("Delete", "Enrollments", id.ToString(), null);
-        TempData["Success"] = "Enrollment deleted successfully.";
+        try
+        {
+            _context.Enrollments.Remove(enrollment);
+            await _context.SaveChangesAsync();
+            await _auditLog.LogAsync("Delete", "Enrollments", id.ToString(), null);
+            TempData["Success"] = "Enrollment deleted successfully.";
+        }
+        catch (DbUpdateException)
+        {
+            _context.Entry(enrollment).State = EntityState.Detached;
+            await _auditLog.LogAsync("DeleteBlocked", "Enrollments", id.ToString(), "FK constraint prevented deletion");
+            TempData["Error"] = "Cannot delete enrollment because it is referenced by other data.";
+        }
         return RedirectToAction(nameof(Index));
     }
 
