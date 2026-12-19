@@ -17,7 +17,7 @@ public class AuditLogsController : Controller
     }
 
     public async Task<IActionResult> Index(
-        string? action,
+        string? filterAction,
         string? tableName,
         string? userId,
         DateTime? from,
@@ -29,9 +29,9 @@ public class AuditLogsController : Controller
             .AsNoTracking()
             .OrderByDescending(log => log.Timestamp);
 
-        if (!string.IsNullOrWhiteSpace(action))
+        if (!string.IsNullOrWhiteSpace(filterAction))
         {
-            query = query.Where(log => log.Action == action);
+            query = query.Where(log => log.Action == filterAction);
         }
 
         if (!string.IsNullOrWhiteSpace(tableName))
@@ -78,7 +78,8 @@ public class AuditLogsController : Controller
         {
             "Students", "Lecturers", "Courses", "Enrollments", "AspNetUsers", "Authorize"
         };
-        ViewBag.Action = action;
+        ViewBag.Action = filterAction;
+        ViewBag.CurrentAction = filterAction;
         ViewBag.TableName = tableName;
         ViewBag.UserId = userId;
         ViewBag.From = from?.ToString("yyyy-MM-dd");

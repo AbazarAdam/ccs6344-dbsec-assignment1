@@ -15,7 +15,7 @@
 <form action="@Url.Action("Index")" method="get" class="row g-2 mb-3">
     <div class="col-md-2">
         <label class="form-label">Action</label>
-        <select name="action" class="form-select">
+        <select name="filterAction" class="form-select">
             <option value="">All</option>
             @foreach (var value in (IEnumerable<string>)ViewBag.Actions)
             {
@@ -108,7 +108,7 @@ else
         <li class="page-item @(currentPage <= 1 ? "disabled" : "")">
             <a class="page-link"
                asp-action="Index"
-               asp-route-action="@actionFilter"
+               asp-route-filterAction="@actionFilter"
                asp-route-tableName="@tableFilter"
                asp-route-userId="@userFilter"
                asp-route-from="@fromFilter"
@@ -119,7 +119,7 @@ else
         <li class="page-item @(currentPage >= totalPages ? "disabled" : "")">
             <a class="page-link"
                asp-action="Index"
-               asp-route-action="@actionFilter"
+               asp-route-filterAction="@actionFilter"
                asp-route-tableName="@tableFilter"
                asp-route-userId="@userFilter"
                asp-route-from="@fromFilter"
